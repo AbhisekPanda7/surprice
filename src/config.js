@@ -15,7 +15,7 @@ export default {
   sound: false,
 
   greeting: {
-    eyebrow: `From ${from}`,
+    eyebrow: 'A little surprise',
     title: ['Happy', 'New Year,'],
     text: 'Midnight is my favourite minute this year, because I get to spend it on you.',
     button: 'I made you something',
@@ -78,7 +78,7 @@ export default {
     lines: ['Every sunrise,', 'every song,', 'every silly joke,', 'every road…'],
     turn: '…somehow brings me to you.',
     title: "You're my new year.",
-    accent: "You're my always.",
+    accent: "Let's make new memories.",
     text: "Here's to another year of us, my favourite place to be.",
     lastLine: 'I love you 3000',
     replay: 'Watch again',

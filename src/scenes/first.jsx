@@ -48,9 +48,8 @@ export function Letter({ next }) {
     <div className="letter">
       <Typed as="h2" text={title} speed={45} onDone={() => setStep(1)} />
       {paragraphs.map((p, i) => <Typed key={i} text={p} on={step > i} onDone={() => setStep(i + 2)} />)}
-      <Typed text={`— ${c.from}`} on={step > n} speed={70} className="sign" onDone={() => setStep(n + 2)} />
-      <Typed text={ps} on={step > n + 1} className="ps" onDone={() => setStep(n + 3)} />
-      <Cta show={step > n + 2} onClick={() => { chime(); next() }}>{button}</Cta>
+      <Typed text={ps} on={step > n} className="ps" onDone={() => setStep(n + 2)} />
+      <Cta show={step > n + 1} onClick={() => { chime(); next() }}>{button}</Cta>
     </div>
   )
 }
