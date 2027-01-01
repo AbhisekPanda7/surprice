@@ -13,18 +13,20 @@ export function useTimeline(steps, when = true) {
 }
 
 // Text written letter by letter. Layout is reserved up front so nothing jumps.
+// `speed` is ms per letter and may change midway; 0 shows the rest at once.
 export function Typed({ text, on = true, speed = 32, glow = true, className = '', as: Tag = 'p', onDone }) {
   const [n, setN] = useState(0)
+  const pos = useRef(0)
   const done = useRef(onDone)
   done.current = onDone
   const total = text.length
   useEffect(() => {
-    if (!on) return
+    if (!on || pos.current >= total) return
+    if (speed === 0) { pos.current = total; setN(total); done.current?.(); return }
     if (calm) { setN(total); const id = setTimeout(() => done.current?.(), 300); return () => clearTimeout(id) }
-    let i = 0
     const id = setInterval(() => {
-      setN(++i)
-      if (i >= total) { clearInterval(id); done.current?.() }
+      setN(++pos.current)
+      if (pos.current >= total) { clearInterval(id); done.current?.() }
     }, speed)
     return () => clearInterval(id)
   }, [on, total, speed])

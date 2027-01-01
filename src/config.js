@@ -34,6 +34,7 @@ export default {
       `Whatever ${year} brings, I want to meet it holding your hand.`,
     ],
     ps: 'P.S. Three rockets are waiting. Each one has a wish inside.',
+    hint: 'Tap to read faster',
     button: 'Light the rockets',
   },
 

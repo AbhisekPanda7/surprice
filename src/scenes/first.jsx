@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import c from '../config.js'
 import fx, { GOLD, LILAC, PINK } from '../fx.js'
 import { boom, chime, whoosh } from '../sound.js'
@@ -42,13 +42,26 @@ export function LanternScene({ next }) {
 
 export function Letter({ next }) {
   const [step, setStep] = useState(0)
-  const { title, paragraphs, ps, button } = c.letter
+  const [taps, setTaps] = useState(0) // 1 = fast forward, 2 = show everything
+  const { title, paragraphs, ps, hint, button } = c.letter
   const n = paragraphs.length
+  const speed = [32, 7, 0][taps]
+  useEffect(() => {
+    const tap = (e) => {
+      if (e.type === 'keydown' ? e.repeat || ![' ', 'Enter'].includes(e.key) : e.button !== 0) return
+      if (e.target.closest?.('.mute')) return
+      setTaps((t) => Math.min(t + 1, 2))
+    }
+    addEventListener('pointerdown', tap)
+    addEventListener('keydown', tap)
+    return () => { removeEventListener('pointerdown', tap); removeEventListener('keydown', tap) }
+  }, [])
   return (
     <div className="letter">
-      <Typed as="h2" text={title} speed={45} onDone={() => setStep(1)} />
-      {paragraphs.map((p, i) => <Typed key={i} text={p} on={step > i} onDone={() => setStep(i + 2)} />)}
-      <Typed text={ps} on={step > n} className="ps" onDone={() => setStep(n + 2)} />
+      <Typed as="h2" text={title} speed={taps ? speed : 45} onDone={() => setStep(1)} />
+      {paragraphs.map((p, i) => <Typed key={i} text={p} speed={speed} on={step > i} onDone={() => setStep(i + 2)} />)}
+      <Typed text={ps} speed={speed} on={step > n} className="ps" onDone={() => setStep(n + 2)} />
+      <Hint show={step <= n + 1}>{hint}</Hint>
       <Cta show={step > n + 1} onClick={() => { chime(); next() }}>{button}</Cta>
     </div>
   )
